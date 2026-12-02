@@ -11,16 +11,25 @@
   .wrap{max-width:1000px;margin:auto}
   h1{text-align:center;font-size:1.7rem;margin:0 0 6px}
   .card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
+  .controls[hidden]{display:none!important}
   .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-bottom:14px;padding:14px 18px}
   .controls label{flex:1 1 300px;text-align:center}
   input[type=range]{width:100%;height:34px;accent-color:#ff7b00}
   button{font:inherit;font-weight:bold;background:#ff7b00;color:#fff;border:0;border-radius:14px;padding:12px 22px;cursor:pointer;box-shadow:0 4px 0 #b35500}
   button:active{transform:translateY(3px);box-shadow:0 1px 0 #b35500}
   button.alt{background:#4a90e2;box-shadow:0 4px 0 #2c5f9e}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .sub{text-align:center;color:#5b6478;font-size:.95rem;margin-bottom:12px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+  .tabs button{background:#fff;color:#3a4a6b;border:2px solid #c9d6ea;box-shadow:none;padding:8px 16px;font-size:.95rem;border-radius:999px}
+  .tabs button.on{background:#3b6cf0;border-color:#3b6cf0;color:#fff}
+  .panel[hidden]{display:none}
+  .panel canvas{max-width:640px;margin:0 auto}
+  .why{background:#fff3c4;border-radius:14px;padding:10px 14px;font-size:.98rem;margin-top:6px}
+  .controls{margin-bottom:12px}
   .card h2{margin:0;text-align:center;font-size:1.35rem}
   .tag{text-align:center;color:#666;font-size:.92rem;margin-bottom:6px}
   canvas{width:100%;height:auto;display:block;border-radius:14px;background:#eaf6ff}
+  .card{margin-bottom:12px}
   .say{min-height:5.2em;margin-top:8px;text-align:center;font-size:1.02rem;font-weight:bold}
   .box{background:#fff3c4;border-radius:20px;padding:14px 18px;margin-bottom:14px}
   .box ul{margin:6px 0 0;padding-left:0;list-style:none}
@@ -35,36 +44,43 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Kristályrácsok típusai. Mi történik velük hajlítás hatására?</h1>
+  <h1>Kristályrácsok típusai</h1>
+  <div class="sub">Mi történik a kristállyal, ha elmozdítjuk a rétegeit? Válassz egy fület, és hajlítsd a kristályt!</div>
+  <div class="tabs" id="tabs">
+    <button data-k="ionic" class="on">NaCl – ionrács</button>
+    <button data-k="metal">Na – fémrács</button>
+    <button data-k="atomic">Gyémánt – atomrács</button>
+    <button data-k="mol">Jég – molekularács</button>
+    <button data-k="sum">Összehasonlítás</button>
+  </div>
 
-  <div class="card controls">
+  <div class="card controls" id="controls">
     <label>Állítsd be a hajlítás erősségét!<br><input id="slider" type="range" min="0" max="1.5" step="0.005" value="0"></label>
     <button id="play">Automatikus hajlítás</button>
     <button id="reset" class="alt">Újrakezdés</button>
   </div>
 
-  <div class="grid">
-    <div class="card"><h2>NaCl – ionrács</h2><div class="tag">ionos kötés: Na⁺ és Cl⁻ ionok elektrosztatikus vonzása</div>
-      <canvas id="ionic" width="440" height="340"></canvas><div class="say" id="sIonic"></div></div>
-    <div class="card"><h2>Na – fémrács</h2><div class="tag">fémes kötés: Na⁺ fémionok és delokalizált vegyértékelektronok</div>
-      <canvas id="metal" width="440" height="340"></canvas><div class="say" id="sMetal"></div></div>
-    <div class="card"><h2>Gyémánt (C) – atomrács</h2><div class="tag">kovalens kötés: közös elektronpárok, atomrács</div>
-      <canvas id="atomic" width="440" height="340"></canvas><div class="say" id="sAtomic"></div></div>
-    <div class="card"><h2>Jég – molekularács</h2><div class="tag">molekulán belül polárisan kovalens kötés, molekulák között hidrogénkötés (másodrendű kötés)</div>
-      <canvas id="mol" width="440" height="340"></canvas><div class="say" id="sMol"></div></div>
+  <div class="card panel" data-k="ionic">
+    <div class="tag">ionos kötés: Na⁺ és Cl⁻ ionok elektrosztatikus vonzása</div>
+    <canvas id="ionic" width="440" height="340"></canvas><div class="say" id="sIonic"></div>
+    <div class="why"><b>Miért?</b> A Na⁺ és Cl⁻ ionokat ionos kötés (elektrosztatikus vonzás) tartja össze. Ha a rétegeket elmozdítjuk, <b>azonos töltésű ionok kerülnek egymás mellé</b>, taszítják egymást → a kristály <b>széttörik</b>, törékeny.</div>
   </div>
-
-  <div class="box">
-    <b>Miért?</b>
-    <ul>
-      <li><b>NaCl (ionkristály):</b> a Na⁺ és Cl⁻ ionokat ionos kötés (elektrosztatikus vonzás) tartja össze. Ha a rétegeket elmozdítjuk, <b>azonos töltésű ionok kerülnek egymás mellé</b>, taszítják egymást → a kristály <b>széttörik</b>, törékeny.</li>
-      <li><b>Na (fém):</b> a pozitív fémionok között <b>delokalizált vegyértékelektronok</b> mozognak. A rétegek elcsúszhatnak, a fémes kötés megmarad → a fém <b>képlékeny</b>, alakítható.</li>
-      <li><b>Gyémánt (atomrács):</b> minden C atomot <b>kovalens kötések</b> kapcsolnak a szomszédaihoz az egész kristályban. A kötések felszakításához nagyon nagy energia kell → <b>nagyon kemény</b>, magas olvadáspontú, de törékeny.</li>
-      <li><b>Jég (molekularács):</b> a H₂O molekulákon belül <b>poláris kovalens kötések</b> vannak, a molekulák között <b>hidrogénkötés</b> (másodrendű kötés) hat. Ez sokkal gyengébb → <b>kis keménység</b>, alacsony olvadáspont.</li>
-    </ul>
+  <div class="card panel" data-k="metal" hidden>
+    <div class="tag">fémes kötés: Na⁺ fémionok és delokalizált vegyértékelektronok</div>
+    <canvas id="metal" width="440" height="340"></canvas><div class="say" id="sMetal"></div>
+    <div class="why"><b>Miért?</b> A pozitív fémionok között <b>delokalizált vegyértékelektronok</b> mozognak. A rétegek elcsúszhatnak, a fémes kötés megmarad → a fém <b>képlékeny</b>, alakítható.</div>
   </div>
-
-  <div class="card tbl">
+  <div class="card panel" data-k="atomic" hidden>
+    <div class="tag">kovalens kötés: közös elektronpárok, atomrács</div>
+    <canvas id="atomic" width="440" height="340"></canvas><div class="say" id="sAtomic"></div>
+    <div class="why"><b>Miért?</b> Minden C atomot <b>kovalens kötések</b> kapcsolnak a szomszédaihoz az egész kristályban. A kötések felszakításához nagyon nagy energia kell → <b>nagyon kemény</b>, magas olvadáspontú, de törékeny.</div>
+  </div>
+  <div class="card panel" data-k="mol" hidden>
+    <div class="tag">molekulán belül polárisan kovalens kötés, molekulák között hidrogénkötés (másodrendű kötés)</div>
+    <canvas id="mol" width="440" height="340"></canvas><div class="say" id="sMol"></div>
+    <div class="why"><b>Miért?</b> A H₂O molekulákon belül <b>poláris kovalens kötések</b> vannak, a molekulák között <b>hidrogénkötés</b> (másodrendű kötés) hat. Ez sokkal gyengébb → <b>kis keménység</b>, alacsony olvadáspont.</div>
+  </div>
+  <div class="card tbl panel" data-k="sum" hidden>
     <table>
       <tr><th></th><th>Ionrács<br>(pl. NaCl)</th><th>Fémrács<br>(pl. Na)</th><th>Atomrács<br>(pl. gyémánt)</th><th>Molekularács<br>(pl. jég)</th></tr>
       <tr><td>Rácspontokban</td><td>pozitív és negatív ionok</td><td>pozitív fémionok (atomtörzsek) + delokalizált elektronok</td><td>atomok</td><td>molekulák</td></tr>
@@ -264,9 +280,16 @@
   btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? STOP_TXT : PLAY_TXT; });
   $('reset').addEventListener('click', () => { d = 0; slider.value = 0; playing = false; dir = 1; btn.textContent = PLAY_TXT; });
 
+  let cur = 'ionic';
+  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
+    cur = b.dataset.k;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(pn => { pn.hidden = pn.dataset.k !== cur; });
+    $('controls').hidden = cur === 'sum';
+  }));
   function frame(t){
     if (playing){ d += dir*.004; if (d >= 1.5){ d = 1.5; dir = -1; } if (d <= 0){ d = 0; dir = 1; } slider.value = d; }
-    drawIonic(t); drawMetal(); drawAtomic(t); drawMol(t);
+    if (cur === 'ionic') drawIonic(t); else if (cur === 'metal') drawMetal(); else if (cur === 'atomic') drawAtomic(t); else if (cur === 'mol') drawMol(t);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
