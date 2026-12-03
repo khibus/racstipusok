@@ -283,6 +283,7 @@
   let cur = 'ionic';
   document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
     cur = b.dataset.k;
+    d = 0; slider.value = 0; playing = false; dir = 1; btn.textContent = PLAY_TXT;
     document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('.panel').forEach(pn => { pn.hidden = pn.dataset.k !== cur; });
     $('controls').hidden = cur === 'sum';
